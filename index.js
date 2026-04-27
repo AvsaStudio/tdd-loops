@@ -177,7 +177,17 @@ export function getGrowthTime(start, target) {
  */
 export function getCompoundTime(start, rate, target) {
   // TODO
-  let start = 0;
+  if (start <= 0 || rate <= 0) return undefined;
+
+  let years = 0;
+  let amount = start;
+
+  while (amount < target) {
+    amount *= 1 + rate;
+    years++;
+  }
+
+  return years;
 }
 
 /**
@@ -204,6 +214,19 @@ export function getCompoundTime(start, rate, target) {
  */
 export function moveWater(colander, bucket) {
   // TODO
+  let trips = 0;
+  let current = colander;
+
+  while (bucket > 0) {
+    bucket -= current;
+    trips++;
+
+    if (current > 1) {
+      current--;
+    }
+  }
+
+  return trips;
 }
 
 /**
@@ -224,4 +247,15 @@ export function moveWater(colander, bucket) {
  */
 export function fizzbuzz(n) {
   // TODO
+  for (let i = 1; i <= n; i++) {
+    if (i % 15 === 0) {
+      console.log("fizzbuzz");
+    } else if (i % 3 === 0) {
+      console.log("fizz");
+    } else if (i % 5 === 0) {
+      console.log("buzz");
+    } else {
+      console.log(i);
+    }
+  }
 }
